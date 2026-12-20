@@ -1,0 +1,18 @@
+---
+import {languages,translations} from '../data/languages';
+import {biblePath} from '../data/bible';
+type LanguageCode=typeof languages[number]['code'];
+interface Props { lang?:LanguageCode; context?:'site'|'bible'; variant?:'header'|'body'; showCurrent?:boolean }
+const {lang='en',context='site',variant='body',showCurrent=true}=Astro.props;
+const label=translations[lang].language;
+---
+<details class={'language-picker language-picker--'+variant} data-language-picker>
+  <summary>
+    <span class="language-globe" aria-hidden="true"></span>
+    <span>{label}</span>
+    <span class="language-chevron" aria-hidden="true"></span>
+  </summary>
+  <ul class="language-options" aria-label={label}>
+    {languages.map(l=><li><a href={context==='bible'?biblePath(l.code):l.path} lang={l.code} dir={l.dir} hreflang={l.code} aria-current={showCurrent&&l.code===lang?'true':undefined}>{l.name}{showCurrent&&l.code===lang&&<span class="language-check" aria-hidden="true">✓</span>}</a></li>)}
+  </ul>
+</details>

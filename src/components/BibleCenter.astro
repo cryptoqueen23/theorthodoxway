@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import LanguagePicker from './LanguagePicker.astro';
+import {bible,type BibleLocale} from '../data/bible';
+const {lang='en'}=Astro.props as {lang?:BibleLocale};
+const t=bible[lang];
+---
+<Base title={t.title+' | The Orthodox Spiritual Treasury'} lang={lang} description={t.intro}>
+<section class="bible-hero"><div><span class="rule" aria-hidden="true">☦</span><h1>{t.title}</h1><p>{t.intro}</p><div class="actions"><a class="btn gold" href="#read">{t.editions}</a><a class="btn outline" href="#study">{t.study}</a></div></div></section>
+<section class="section compact">
+<div class="bible-language-picker"><LanguagePicker lang={lang} context="bible"/></div>
+<div class="notice">{t.rights}</div>
+<div id="read" class="section-heading"><h2>{t.editions}</h2></div>
+<div class="grid two">{t.resources.map(r=><article class="resource"><h3>{r.title}</h3><p class="author">{r.source}</p><p>{r.note}</p><div class="resource-action"><a class="btn" href={r.url}>{t.open}<span class="sr-only">: {r.title}</span></a></div></article>)}</div>
+<div class="bible-callouts"><a class="tile" href="https://www.oca.org/readings/daily/"><h3>{t.daily}</h3><p>{t.dailyNote}</p></a><a class="tile" href="/bible/ethiopian/"><h3>{t.ethiopian}</h3><p>{t.ethiopianNote}</p><span class="source-link" lang="am">መጽሐፍ ቅዱስ</span></a></div>
+</section>
+<section id="study" class="section"><h2>{t.study}</h2><p class="study-intro">{t.method}</p><div class="grid two">{t.guides.map(([ref,title,note])=><article class="tile bible-study"><div class="eyebrow">{ref}</div><h3>{title}</h3><p>{note}</p></article>)}</div>
+<h2 class="review-title">{t.review}</h2><p lang="en">These original introductory notes are informed by the Church's approach to Scripture. They have not been formally reviewed by a priest. Translations are editorial drafts pending native-speaker review.</p><ul class="source-list"><li><a href="https://www.oca.org/questions/scripture/bible" lang="en">Orthodox Church in America: Bible and the Church (EN)</a></li><li><a href="https://septuagint.bible/" lang="en">GOARCH and Hellenic Bible Society: Septuagint</a></li></ul>
+</section></Base>

@@ -1,0 +1,101 @@
+---
+import '../styles/global.css';
+import {languages,translations} from '../data/languages';
+import {biblePath} from '../data/bible';
+import LanguagePicker from '../components/LanguagePicker.astro';
+const {title='The Orthodox Spiritual Treasury',description='A free Orthodox Christian evangelization and educational resource. Come and see.',lang='en'}=Astro.props;
+const locale=languages.find(l=>l.code===lang)||languages[0];
+const t=translations[locale.code];
+const isEnglish=locale.code==='en';
+const home=locale.path;
+const bibleLabel=({en:'Bible study',es:'Biblia',fr:'Bible',ar:'الكتاب المقدس',el:'Αγία Γραφή','zh-Hans':'圣经研读'})[locale.code];
+const menuLabel=({en:'Menu',es:'Menú',fr:'Menu',ar:'القائمة',el:'Μενού','zh-Hans':'菜单'})[locale.code];
+const onBible=Astro.url.pathname.startsWith('/bible/');
+const langHref=(l:typeof languages[number])=>onBible?biblePath(l.code):l.path;
+---
+<!doctype html>
+<html lang={locale.code} dir={locale.dir}>
+<head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="description" content={description}/><meta name="theme-color" content="#261c18"/><title>{title}</title><link rel="icon" href="/favicon.svg"/>{languages.map(l=><link rel="alternate" hreflang={l.code} href={langHref(l)}/>)}<link rel="alternate" hreflang="x-default" href="/"/></head>
+<body>
+<a class="skip" href="#main">{t.skip}</a>
+<header class="header" data-pagefind-ignore>
+  <a class="brand" href={home}><span class="cross" aria-hidden="true">☦</span><span lang="en" dir="ltr">The Orthodox<br/><strong>Spiritual Treasury</strong></span></a>
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-navigation" data-menu-toggle hidden>
+    <span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span><span class="menu-label">{menuLabel}</span>
+  </button>
+  <nav id="site-navigation" aria-label={t.nav}>
+    <a href={isEnglish?'/orthodoxy-101/':home+'#begin'}>{t.course}</a><a href={isEnglish?'/library/':home+'#resources'}>{t.library}</a><a href={biblePath(locale.code)} aria-current={Astro.url.pathname===biblePath(locale.code)?'page':undefined}>{bibleLabel}</a><a href={isEnglish?'/library/videos/':home+'#resources'}>{t.media}</a><a href={isEnglish?'/prayer-room/':home+'#prayer'}>{t.prayer}</a><a href={isEnglish?'/library/parishes/':home+'#parish'}>{t.parish}</a>
+    <a class="mobile-search" href="/search/">{t.search}{!isEnglish?' (EN)':''}</a>
+  </nav>
+  <div class="header-tools"><a class="search-link" href="/search/" aria-label={t.search+' (English)'}><span aria-hidden="true">⌕</span></a></div>
+</header>
+<nav class="language-bar" aria-label={t.language} data-pagefind-ignore><LanguagePicker lang={locale.code} context={onBible?'bible':'site'} variant="header" showCurrent={!Astro.url.pathname.startsWith('/bible/ethiopian')}/></nav>
+<main id="main" data-pagefind-body><slot/></main>
+<footer data-pagefind-ignore><div><span class="footer-cross">☦</span><h2 lang="en">The Orthodox Spiritual Treasury</h2><p>{t.footer}</p></div><div><a href={isEnglish?'/library/':home+'#resources'}>{t.library}</a><a href={biblePath(locale.code)} aria-current={Astro.url.pathname===biblePath(locale.code)?'page':undefined}>{bibleLabel}</a><a href={isEnglish?'/library/parishes/':home+'#parish'}>{t.parish}</a><a href="/about/">{t.policy}{!isEnglish?' (EN)':''}</a></div><small>{t.independent}</small></footer>
+</body></html>
+
+<script>
+// Non-modal disclosure: normal links, native button activation, no focus trap.
+const menuButton=document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+const menuNav=document.querySelector<HTMLElement>('#site-navigation');
+const menuHeader=menuButton?.closest<HTMLElement>('.header');
+const mobileMenu=window.matchMedia('(max-width: 1100px)');
+if(menuButton&&menuNav&&menuHeader){
+  const setMenu=(open:boolean)=>{
+    menuButton.setAttribute('aria-expanded',String(open));
+    menuHeader.classList.toggle('menu-open',open);
+  };
+  menuHeader.classList.add('menu-ready');
+  menuButton.hidden=false;
+  setMenu(false);
+  menuButton.addEventListener('click',()=>setMenu(menuButton.getAttribute('aria-expanded')!=='true'));
+  menuHeader.addEventListener('keydown',event=>{
+    if(event.key==='Escape'&&menuButton.getAttribute('aria-expanded')==='true'){
+      setMenu(false);menuButton.focus();
+    }
+  });
+  menuNav.addEventListener('click',event=>{
+    const link=(event.target as Element).closest('a');
+    if(!link||!mobileMenu.matches)return;
+    setMenu(false);
+    // Same-page destinations need a visible focus target after the menu closes.
+    if(link.pathname===location.pathname&&link.hash){
+      const target=document.getElementById(decodeURIComponent(link.hash.slice(1)));
+      if(target){target.setAttribute('tabindex','-1');target.focus({preventScroll:true});}
+      else menuButton.focus();
+    }
+  });
+  mobileMenu.addEventListener('change',()=>{
+    const inside=menuNav.contains(document.activeElement);
+    setMenu(false);
+    if(mobileMenu.matches&&inside)menuButton.focus();
+    else if(!mobileMenu.matches&&document.activeElement===menuButton)menuNav.querySelector('a')?.focus();
+  });
+}
+const languagePickers=[...document.querySelectorAll<HTMLDetailsElement>('[data-language-picker]')];
+languagePickers.forEach(picker=>{
+  picker.addEventListener('toggle',()=>{
+    if(picker.open)languagePickers.forEach(other=>{if(other!==picker)other.open=false});
+  });
+  picker.addEventListener('keydown',event=>{
+    if(event.key==='Escape'&&picker.open){event.preventDefault();picker.open=false;picker.querySelector('summary')?.focus();}
+  });
+});
+document.addEventListener('click',event=>{
+  languagePickers.forEach(picker=>{if(picker.open&&!picker.contains(event.target as Node))picker.open=false;});
+});
+const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+document.querySelectorAll<HTMLButtonElement>('[data-motion]').forEach(button=>{
+  const hero=button.closest<HTMLElement>('.animated-sanctuary');
+  if(!hero)return;
+  hero.classList.add('motion-ready');
+  const pause=button.dataset.pause||'Pause animation',play=button.dataset.play||'Resume animation';
+  let paused=reduced.matches;
+  let optedIn=false;
+  try{paused=paused||localStorage.getItem('ost:motion-paused')==='true'}catch{}
+  function paint(){hero!.classList.toggle('motion-opt-in',optedIn);hero!.classList.toggle('motion-paused',paused);button.setAttribute('aria-pressed',String(paused));button.textContent=paused?play:pause}
+  button.addEventListener('click',()=>{paused=!paused;if(!paused&&reduced.matches)optedIn=true;try{localStorage.setItem('ost:motion-paused',String(paused))}catch{}paint()});
+  reduced.addEventListener('change',e=>{if(e.matches){paused=true;optedIn=false;}paint()});
+  paint();
+});
+</script>

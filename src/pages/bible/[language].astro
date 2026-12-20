@@ -1,0 +1,7 @@
+---
+import BibleCenter from '../../components/BibleCenter.astro';
+import {languages} from '../../data/languages';
+export function getStaticPaths(){return languages.filter(l=>l.code!=='en').map(l=>({params:{language:l.path.replaceAll('/','')},props:{lang:l.code}}))}
+const {lang}=Astro.props;
+---
+<BibleCenter lang={lang}/>

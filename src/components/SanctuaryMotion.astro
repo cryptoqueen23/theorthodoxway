@@ -1,0 +1,47 @@
+---
+// Deterministic particle positions so the static build is repeatable.
+// No video, canvas, remote media, autoplay audio, or client dependency.
+const motes = Array.from({length:24}, (_, i) => ({
+  x: 10 + (i * 17 % 87),
+  y: 35 + (i * 19 % 59),
+  size: 3 + (i % 5),
+  drift: -42 + (i * 13 % 84),
+  time: 5 + (i % 5),
+  delay: -(i * 0.83),
+}));
+---
+<div class="sanctuary-visual" aria-hidden="true">
+<div class="sanctuary-scene sanctuary-motion-layer" aria-hidden="true"></div>
+<div class="sanctuary-glow sanctuary-motion-layer" aria-hidden="true"></div>
+<div class="sanctuary-rays sanctuary-motion-layer" aria-hidden="true">
+  <span class="sunbeam sunbeam-one"></span><span class="sunbeam sunbeam-two"></span><span class="sunbeam sunbeam-three"></span>
+</div>
+<div class="sanctuary-haze sanctuary-motion-layer" aria-hidden="true"></div>
+<div class="sanctuary-motes" aria-hidden="true">
+  {motes.map(p=><span class="sanctuary-motion-layer" style={`--x:${p.x}%;--y:${p.y}%;--size:${p.size}px;--drift:${p.drift}px;--duration:${p.time}s;--delay:${p.delay}s`}></span>)}
+</div>
+
+</div>
+<script>
+  import {sanctuaryCamera} from '../data/sanctuary-camera';
+  document.querySelectorAll<HTMLElement>('.sanctuary-visual').forEach(visual=>{
+    function frame(){
+      const width=visual.clientWidth,height=visual.clientHeight;
+      if(!width||!height)return;
+      const camera=sanctuaryCamera(width,height,document.documentElement.dir==='rtl',matchMedia('(max-width:600px)').matches);
+      Object.entries({
+        '--camera-width':camera.imageWidth+'px',
+        '--camera-height':camera.imageHeight+'px',
+        '--camera-start-x':camera.startX+'px',
+        '--camera-start-y':camera.startY+'px',
+        '--camera-end-x':camera.endX+'px',
+        '--camera-end-y':camera.endY+'px',
+        '--camera-scale':String(camera.scale),
+      }).forEach(([key,value])=>visual.style.setProperty(key,value));
+      visual.classList.add('camera-framed');
+    }
+    frame();
+    if('ResizeObserver' in window)new ResizeObserver(frame).observe(visual);
+    else (window as Window).addEventListener('resize',frame,{passive:true});
+  });
+</script>

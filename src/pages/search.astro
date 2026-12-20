@@ -1,0 +1,4 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Search the treasury"><section class="subhero"><h1>Search the treasury</h1><p>Find books, lessons, prayers, icons and media across the site.</p></section><section class="section"><link href="/pagefind/pagefind-ui.css" rel="stylesheet"/><div id="search"><p>Search requires the production build. You can also <a href="/library/">browse all collections</a>.</p></div><script is:inline src="/pagefind/pagefind-ui.js"></script><script is:inline>if(window.PagefindUI){new PagefindUI({element:'#search',showSubResults:true,showImages:false})}</script></section></Base>

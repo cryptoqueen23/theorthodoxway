@@ -1,0 +1,62 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Jesus Prayer | The Orthodox Spiritual Treasury">
+<section class="prayer">
+  <div class="eyebrow">A quiet moment with Christ</div>
+  <h1 style="font-size:clamp(2.6rem,6vw,4rem)">The Jesus Prayer</h1>
+  <img src="/images/pantocrator.jpg" alt="Christ Pantocrator icon"/>
+  <div class="flame" aria-hidden="true"></div>
+  <p class="prayer-text">Lord Jesus Christ, Son of God, have mercy on me, a sinner.</p>
+  <div class="prayer-listen">
+    <h2>Listen and pray</h2>
+    <p>Begin when you are ready. Listen quietly or pray along.</p>
+    <audio id="jesus-audio" controls preload="metadata" src="/audio/jesus-prayer-en.mp3" aria-label="Jesus Prayer spoken in English"></audio>
+    <label class="repeat-prayer"><input id="repeat-prayer" type="checkbox"/> Repeat the Jesus Prayer</label>
+    <p class="prayer-credit">English spoken prayer · computer-generated voice</p>
+    <p id="audio-status" role="status"></p>
+    <div class="prayer-choir">
+      <h3>Monastic chant</h3>
+      <p>Listen to the Jesus Prayer chanted by the Monastic Choir of St. Elisabeth Convent.</p>
+      <button class="btn gold" id="load-chant" type="button">Load the choir recording</button>
+      <div id="chant-player" class="chant-player" hidden></div>
+      <p class="prayer-credit">Hosted by the convent on YouTube. Loading this recording connects to YouTube; it is not rehosted here.</p>
+      <a href="https://www.youtube.com/watch?v=IAf9SFGQY9g" class="prayer-source">Open the original choir recording</a> · <a href="https://www.themathesontrust.org/library/jesus-prayer-heart-prayer" class="prayer-source">Listen to Greek recitations</a>
+    </div>
+  </div>
+  <div class="prayer-timer">
+    <h2>Make time for prayer</h2>
+    <p>Use the two-minute timer to begin a quiet moment of prayer, with or without audio.</p>
+    <div class="actions" style="justify-content:center"><button class="btn gold" id="timer">Begin 2 minutes</button><button class="btn outline" id="reset" disabled>Reset</button></div>
+    <p id="remaining" role="timer" aria-label="Time remaining">2:00</p><div id="prayer-status" role="status"></div>
+  </div>
+  <div class="actions" style="justify-content:center"><a class="btn outline" href="/library/prayers/">More prayers</a><a class="btn outline" href="/library/chants/">Sacred music resources</a></div>
+  <p><a class="prayer-source" href="https://www.oca.org/orthodoxy/the-orthodox-faith/spirituality/prayer-fasting-and-almsgiving/the-jesus-prayer">Learn about the Jesus Prayer from the Orthodox Church in America.</a></p>
+</section>
+</Base>
+<script>
+const audio=document.querySelector<HTMLAudioElement>('#jesus-audio')!;
+const repeat=document.querySelector<HTMLInputElement>('#repeat-prayer')!;
+const audioStatus=document.querySelector<HTMLElement>('#audio-status')!;
+repeat.addEventListener('change',()=>{audio.loop=repeat.checked;audioStatus.textContent=repeat.checked?'Repeat enabled. Pause the player to stop.':'Repeat disabled.'});
+audio.addEventListener('error',()=>{audioStatus.textContent='The spoken audio could not load. Try the choir recording or original source link below.'});
+const button=document.querySelector<HTMLButtonElement>('#load-chant')!;
+const holder=document.querySelector<HTMLElement>('#chant-player')!;
+button.addEventListener('click',()=>{
+  if(!holder.hidden){holder.replaceChildren();holder.hidden=true;button.textContent='Load the choir recording';return;}
+  audio.pause();
+  const player=document.createElement('iframe');
+  player.src='https://www.youtube-nocookie.com/embed/IAf9SFGQY9g?rel=0';
+  player.title='Jesus Prayer by the Monastic Choir of St. Elisabeth Convent';
+  player.allow='accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share';
+  player.allowFullscreen=true;
+  player.referrerPolicy='strict-origin-when-cross-origin';
+  holder.replaceChildren(player);holder.hidden=false;button.textContent='Close the choir recording';
+});
+audio.addEventListener('play',()=>{if(!holder.hidden){holder.replaceChildren();holder.hidden=true;button.textContent='Load the choir recording';}});
+let remaining=120,interval:number|undefined;
+const start=document.querySelector<HTMLButtonElement>('#timer')!,reset=document.querySelector<HTMLButtonElement>('#reset')!,display=document.querySelector('#remaining')!,status=document.querySelector('#prayer-status')!;
+function paint(){display.textContent=Math.floor(remaining/60)+':'+String(remaining%60).padStart(2,'0');start.textContent=interval?'Pause':remaining===120?'Begin 2 minutes':remaining===0?'Begin again':'Resume';reset.disabled=remaining===120&&!interval}
+start.addEventListener('click',()=>{if(interval){clearInterval(interval);interval=undefined}else{if(!remaining)remaining=120;status.textContent='';interval=window.setInterval(()=>{remaining--;if(!remaining){clearInterval(interval);interval=undefined;status.textContent='Your quiet time is complete.'}paint()},1000)}paint()});
+reset.addEventListener('click',()=>{clearInterval(interval);interval=undefined;remaining=120;status.textContent='';paint()});
+</script>

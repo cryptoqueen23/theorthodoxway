@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+const faq=[
+['Can I visit if I am not Orthodox?','Yes. Visitors may attend services; ask the priest about participation and local customs.'],
+['Can I receive Communion?','Normally Holy Communion is for Orthodox Christians who are prepared to receive. Ask the priest before approaching.'],
+['Do Orthodox Christians worship icons?','Worship belongs to God alone. Veneration shown to an icon honors the person depicted.'],
+['Why ask saints to pray for us?','The saints are alive in Christ. Orthodox Christians ask for their prayers as members of the communion of the Church.'],
+['Do I have to be Greek or Russian?','No. The Orthodox faith is not a nationality. Parishes may worship in different languages.'],
+['How do I become Orthodox?','Meet with a priest and attend a parish. Catechesis and reception are guided personally by the Church.'],
+['What if my family disagrees?','Seek pastoral advice, remain loving and patient, and respect healthy boundaries.'],
+['What is theosis?','Participation in divine life by grace, not becoming God by nature.'],
+['Why are feast dates sometimes different?','Orthodox jurisdictions use different calendars for some feasts. Follow your parish calendar.'],
+['Is this course official?','No. It is an independent study introduction, not a substitute for catechesis or spiritual guidance.']];
+---
+<Base title="Questions seekers ask"><section class="subhero"><h1>Questions seekers ask</h1><p>It is good to ask honest questions.</p></section><section class="section prose faq">{faq.map(([q,a])=><details><summary>{q}</summary><p>{a}</p></details>)}<p>Further study: <a href="https://www.oca.org/orthodoxy/the-orthodox-faith">The Orthodox Faith</a>.</p><a class="btn" href="/library/parishes/">Speak with a priest</a></section></Base>

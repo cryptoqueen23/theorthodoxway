@@ -1,0 +1,182 @@
+[
+  {
+    "slug": "scripture",
+    "title": "Holy Bible",
+    "description": "The Scriptures at the heart of Orthodox worship.",
+    "group": "Read"
+  },
+  {
+    "slug": "books",
+    "title": "Free digital books",
+    "description": "Classic works and free online editions.",
+    "group": "Read"
+  },
+  {
+    "slug": "audiobooks",
+    "title": "Audiobooks",
+    "description": "Listen to spiritual readings and narrated works.",
+    "group": "Listen"
+  },
+  {
+    "slug": "icons",
+    "title": "Sacred icons",
+    "description": "Sacred images with provenance and rights information.",
+    "group": "Explore"
+  },
+  {
+    "slug": "videos",
+    "title": "Orthodox television",
+    "description": "Educational video and visual journeys.",
+    "group": "Watch"
+  },
+  {
+    "slug": "radio",
+    "title": "Orthodox radio",
+    "description": "Listen through established broadcasters.",
+    "group": "Listen"
+  },
+  {
+    "slug": "podcasts",
+    "title": "Podcasts",
+    "description": "Conversations, teaching and reflections.",
+    "group": "Listen"
+  },
+  {
+    "slug": "chants",
+    "title": "Byzantine chants & sacred music",
+    "description": "Discover Orthodox liturgical music.",
+    "group": "Listen"
+  },
+  {
+    "slug": "live",
+    "title": "Live Divine Services",
+    "description": "Find official parish broadcasts.",
+    "group": "Watch"
+  },
+  {
+    "slug": "prayers",
+    "title": "Prayer library",
+    "description": "Words of prayer and guidance for everyday life.",
+    "group": "Pray"
+  },
+  {
+    "slug": "saints",
+    "title": "Lives of the Saints",
+    "description": "Meet the witnesses of Christ through the centuries.",
+    "group": "Read"
+  },
+  {
+    "slug": "fathers",
+    "title": "Holy Fathers",
+    "description": "Read the early Christian writers.",
+    "group": "Read"
+  },
+  {
+    "slug": "desert",
+    "title": "Desert Fathers & Mothers",
+    "description": "Monastic wisdom, humility and watchfulness.",
+    "group": "Read"
+  },
+  {
+    "slug": "theology",
+    "title": "Orthodox theology",
+    "description": "Explore the faith confessed by the Church.",
+    "group": "Learn"
+  },
+  {
+    "slug": "apologetics",
+    "title": "Orthodox apologetics",
+    "description": "Thoughtful answers to common questions.",
+    "group": "Learn"
+  },
+  {
+    "slug": "history",
+    "title": "Church history",
+    "description": "Trace the Church through the centuries.",
+    "group": "Learn"
+  },
+  {
+    "slug": "canons",
+    "title": "Canon law & councils",
+    "description": "Study conciliar tradition with pastoral context.",
+    "group": "Learn"
+  },
+  {
+    "slug": "warfare",
+    "title": "Spiritual warfare",
+    "description": "Discernment, repentance and the struggle against passions.",
+    "group": "Pray"
+  },
+  {
+    "slug": "healing",
+    "title": "Spiritual healing",
+    "description": "Comfort in grief, rejection and loneliness.",
+    "group": "Pray"
+  },
+  {
+    "slug": "catechism",
+    "title": "Catechism & conversion",
+    "description": "A welcoming path for seekers.",
+    "group": "Learn"
+  },
+  {
+    "slug": "children",
+    "title": "Children’s education",
+    "description": "Faith formation for children and young people.",
+    "group": "Learn"
+  },
+  {
+    "slug": "family",
+    "title": "Marriage & family",
+    "description": "Christian life at home.",
+    "group": "Learn"
+  },
+  {
+    "slug": "monasteries",
+    "title": "Monasteries & pilgrimages",
+    "description": "Visit sacred places through digital pilgrimages.",
+    "group": "Explore"
+  },
+  {
+    "slug": "parishes",
+    "title": "Parish directory",
+    "description": "Find a canonical Orthodox community.",
+    "group": "Explore"
+  },
+  {
+    "slug": "calendar",
+    "title": "Liturgical & fasting calendars",
+    "description": "Follow daily commemorations and readings.",
+    "group": "Pray"
+  },
+  {
+    "slug": "traditions",
+    "title": "Fasting recipes & traditions",
+    "description": "Discover the rhythm of Orthodox life.",
+    "group": "Learn"
+  },
+  {
+    "slug": "eternal-life",
+    "title": "Death, burial & eternal life",
+    "description": "Christian hope in the Resurrection.",
+    "group": "Pray"
+  },
+  {
+    "slug": "archives",
+    "title": "Historical archives",
+    "description": "Discover manuscripts and older works.",
+    "group": "Explore"
+  },
+  {
+    "slug": "news",
+    "title": "Orthodox news",
+    "description": "Official Church announcements and reflections.",
+    "group": "Explore"
+  },
+  {
+    "slug": "reference",
+    "title": "Dictionaries & encyclopedias",
+    "description": "Learn the language of Orthodox Christianity.",
+    "group": "Learn"
+  }
+]

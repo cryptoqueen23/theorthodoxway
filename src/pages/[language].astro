@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import SanctuaryMotion from '../components/SanctuaryMotion.astro';
+import {languages} from '../data/languages';
+import {bible,biblePath} from '../data/bible';
+import {welcome} from '../data/welcome';
+import {resources} from '../data/catalog';
+type LocaleCode=keyof typeof welcome;
+export function getStaticPaths(){return languages.filter(l=>l.code!=='en').map(l=>({params:{language:l.path.replaceAll('/','')},props:{locale:l}}))}
+const {locale}=Astro.props;
+const content=welcome[locale.code as LocaleCode];
+const list=resources.filter(r=>r.language===locale.label);
+const directories=['https://www.assemblyofbishops.org/directories/parishes/','https://www.goarch.org/parishes','https://www.oca.org/directories','https://www.antiochian.org/parishes'];
+const prayer=({es:'Señor Jesucristo, Hijo de Dios, ten piedad de mí.',fr:'Seigneur Jésus-Christ, Fils de Dieu, aie pitié de moi.',ar:'يا رب يسوع المسيح، ابن الله، ارحمني.',el:'Κύριε Ιησού Χριστέ, Υιέ του Θεού, ελέησόν με.','zh-Hans':'主耶稣基督，上帝之子，怜悯我。'} as const)[locale.code as LocaleCode];
+---
+<Base title={content.title+' | '+locale.name} lang={locale.code} description={content.intro}>
+<section class="hero animated-sanctuary"><SanctuaryMotion/><div class="hero-inner"><div class="eyebrow">{content.kicker}</div><div class="rule" aria-hidden="true">☦</div><h1>{content.hero}</h1><p>{content.intro}</p><div class="actions"><a href="#begin" class="btn gold">{content.begin}</a><a href="#parish" class="btn outline">{content.find}</a></div><button type="button" class="hero-motion" data-motion aria-pressed="false" data-pause={({es:"Pausar animación",fr:"Mettre en pause",ar:"إيقاف الحركة",el:"Παύση κίνησης", "zh-Hans":"暂停动画"} as const)[locale.code as LocaleCode]} data-play={({es:"Reanudar animación",fr:"Reprendre l’animation",ar:"استئناف الحركة",el:"Συνέχιση κίνησης","zh-Hans":"继续动画"} as const)[locale.code as LocaleCode]}>{({es:"Pausar animación",fr:"Mettre en pause",ar:"إيقاف الحركة",el:"Παύση κίνησης","zh-Hans":"暂停动画"} as const)[locale.code as LocaleCode]}</button></div></section>
+<section class="section compact"><div class="scripture-invitation"><div><h2>{bible[locale.code].title}</h2><p>{bible[locale.code].intro}</p></div><a class="btn gold" href={biblePath(locale.code)}>{bible[locale.code].editions}</a></div></section>
+<section class="section" id="begin"><div class="section-heading"><div><h2>{content.faith}</h2><p>{content.faithIntro}</p></div></div><div class="grid">{content.sections.map(([q,a])=><article class="tile"><h3>{q}</h3><p>{a}</p></article>)}</div><div class="notice">{content.notice}</div><div class="actions"><a class="btn" href="/orthodoxy-101/">{content.course}</a><a class="btn outline" href="/about/">{content.source}</a></div></section>
+<section class="section compact" id="parish"><div class="community"><div><h2>{content.community}</h2><p>{content.communityText}</p></div><div class="actions">{directories.map((u,i)=><a class={'btn '+(i===0?'':'outline')} href={u}>{content.directories[i]}</a>)}</div></div></section>
+<section class="section" id="resources"><h2>{content.resources}</h2><div class="grid">{list.map(r=><article class="resource"><div class="eyebrow" lang="en">{r.kind}</div><h3>{r.title}</h3><p>{r.description}</p><small dir="auto">{r.author}</small><div class="resource-action"><a class="btn" href={r.file||r.url}>{content.open}</a></div></article>)}</div></section>
+<section class="prayer" id="prayer" style="min-height:0"><img src="/images/pantocrator.jpg" alt="" loading="lazy"/><p class="prayer-text">{prayer}</p><div class="actions" style="justify-content:center"><a class="btn gold" href="/prayer-room/">{({es:"Escucha la oración de Jesús (inglés)",fr:"Écouter la prière de Jésus (anglais)",ar:"استمع إلى صلاة يسوع (بالإنجليزية)",el:"Ακούστε την ευχή του Ιησού (αγγλικά)","zh-Hans":"聆听耶稣祷文（英语）"} as const)[locale.code as LocaleCode]}</a></div></section>
+</Base>
