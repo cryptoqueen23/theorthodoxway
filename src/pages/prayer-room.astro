@@ -11,10 +11,10 @@ import Base from '../layouts/Base.astro';
   <div class="prayer-listen">
     <h2>Listen and pray</h2>
     <p>Begin when you are ready. Listen quietly or pray along.</p>
-    <audio id="jesus-audio" controls preload="metadata" src="/audio/jesus-prayer-en.mp3" aria-label="Jesus Prayer spoken in English"></audio>
-    <label class="repeat-prayer"><input id="repeat-prayer" type="checkbox"/> Repeat the Jesus Prayer</label>
-    <p class="prayer-credit">English spoken prayer · computer-generated voice</p>
-    <p id="audio-status" role="status"></p>
+    <button class="btn gold" id="load-english" type="button">Load English Jesus Prayer</button>
+    <div id="english-player" hidden></div>
+    <p class="prayer-credit">Jesus Prayer (English) · Patrick Lenk · SoundCloud</p>
+    <a class="prayer-source" href="https://soundcloud.com/patricklenkmusic/jesus-prayer-english">Original recording</a>
     <div class="prayer-choir">
       <h3>Monastic chant</h3>
       <p>Listen to the Jesus Prayer chanted by the Monastic Choir of St. Elisabeth Convent.</p>
@@ -35,16 +35,23 @@ import Base from '../layouts/Base.astro';
 </section>
 </Base>
 <script>
-const audio=document.querySelector<HTMLAudioElement>('#jesus-audio')!;
-const repeat=document.querySelector<HTMLInputElement>('#repeat-prayer')!;
-const audioStatus=document.querySelector<HTMLElement>('#audio-status')!;
-repeat.addEventListener('change',()=>{audio.loop=repeat.checked;audioStatus.textContent=repeat.checked?'Repeat enabled. Pause the player to stop.':'Repeat disabled.'});
-audio.addEventListener('error',()=>{audioStatus.textContent='The spoken audio could not load. Try the choir recording or original source link below.'});
+const englishButton=document.querySelector<HTMLButtonElement>('#load-english')!;
+const englishHolder=document.querySelector<HTMLElement>('#english-player')!;
+function closeEnglish(){englishHolder.replaceChildren();englishHolder.hidden=true;englishButton.textContent='Load English Jesus Prayer';}
+englishButton.addEventListener('click',()=>{
+  if(!englishHolder.hidden){closeEnglish();return;}
+  holder.replaceChildren();holder.hidden=true;button.textContent='Load the choir recording';
+  const player=document.createElement('iframe');
+  player.src='https://w.soundcloud.com/player/?url=https%3A%2F%2Fsoundcloud.com%2Fpatricklenkmusic%2Fjesus-prayer-english&color=%23b89b5e&auto_play=false&show_comments=false&show_reposts=false';
+  player.title='Jesus Prayer in English by Patrick Lenk';
+  player.width='100%';player.height='166';player.style.border='0';player.allow='autoplay';
+  englishHolder.replaceChildren(player);englishHolder.hidden=false;englishButton.textContent='Close English recording';
+});
 const button=document.querySelector<HTMLButtonElement>('#load-chant')!;
 const holder=document.querySelector<HTMLElement>('#chant-player')!;
 button.addEventListener('click',()=>{
   if(!holder.hidden){holder.replaceChildren();holder.hidden=true;button.textContent='Load the choir recording';return;}
-  audio.pause();
+  closeEnglish();
   const player=document.createElement('iframe');
   player.src='https://www.youtube-nocookie.com/embed/IAf9SFGQY9g?rel=0';
   player.title='Jesus Prayer by the Monastic Choir of St. Elisabeth Convent';
@@ -53,7 +60,6 @@ button.addEventListener('click',()=>{
   player.referrerPolicy='strict-origin-when-cross-origin';
   holder.replaceChildren(player);holder.hidden=false;button.textContent='Close the choir recording';
 });
-audio.addEventListener('play',()=>{if(!holder.hidden){holder.replaceChildren();holder.hidden=true;button.textContent='Load the choir recording';}});
 let remaining=120,interval:number|undefined;
 const start=document.querySelector<HTMLButtonElement>('#timer')!,reset=document.querySelector<HTMLButtonElement>('#reset')!,display=document.querySelector('#remaining')!,status=document.querySelector('#prayer-status')!;
 function paint(){display.textContent=Math.floor(remaining/60)+':'+String(remaining%60).padStart(2,'0');start.textContent=interval?'Pause':remaining===120?'Begin 2 minutes':remaining===0?'Begin again':'Resume';reset.disabled=remaining===120&&!interval}
